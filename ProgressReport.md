@@ -4,8 +4,14 @@
 - Setup vercel deployment
 - setup Prisma PostGreSQL Database on Vercel
 - Pushed example schema onto the online database (temporary)
+- UI Progress 40% (Fashboard and Mainpage)
+- [Icon Library](https://www.radix-ui.com/icons) imported and used
+- Some custom svg directly taken from AirTable website (Logo)
 
 ## Notes / ToDo for Future Days
+- Finish UI to 100% *(For features like starring base you can just not implement unless main function finished)*
+- Table function with `TanStack`
+- Routing between DashboardPage and MainPage and AuthenticationPage
 - Learn when to migrate and push into database
 - Figure out how to push data into the database
 - Figure out appropriate schema for the project
@@ -21,3 +27,5 @@ When I created the Vercel Database, I simply copied the newly generated `DATABAS
 ## Resources:
 - https://www.youtube.com/watch?v=d5x0JCZbAJs
 - https://www.youtube.com/watch?v=_ER9jHiylAo
+
+<!-- # Day 2 -->
