@@ -1,3 +1,15 @@
+# Database Commands
+Below are commands to note as a reminder, you can view the list of scripts in `package.json` for a complete list
+### Visualize Database
+`pnpm db:studio` is equivalent to `npx prisma studio`
+### Push database schema
+`pnpm db:push`
+### Migrate database schema
+`pnpm db:migrate`  
+
+
+
+
 # Create T3 App
 
 This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
