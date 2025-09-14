@@ -17,8 +17,8 @@ export default async function Home() {
   return (
     <HydrateClient>
       <main>
-        {/* <MainPage /> */}
-        <DashboardPage />
+        <MainPage />
+        {/* <DashboardPage /> */}
       </main>
     </HydrateClient>
   );
