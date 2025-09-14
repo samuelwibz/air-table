@@ -1,4 +1,4 @@
-# Day 1
+# [Day 1](https://www.loom.com/share/b786b947e04d4a3eb9e44038975254ed)
 
 ### Completed Tasks
 
@@ -33,7 +33,7 @@ When I created the Vercel Database, I simply copied the newly generated `DATABAS
 - https://www.youtube.com/watch?v=d5x0JCZbAJs
 - https://www.youtube.com/watch?v=_ER9jHiylAo
 
-# Day 2
+# [Day 2](https://www.loom.com/share/741ef1dfa14c48db8029df8530042eb6)
 
 ### Completed Tasks
 
