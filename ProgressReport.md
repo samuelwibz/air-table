@@ -65,3 +65,41 @@ Once I understand how to store the data appropriately, I can put in some buttons
 
 - https://www.youtube.com/watch?v=mBHzob0WYuc&t=258s
 - https://www.youtube.com/watch?v=2skJTEzFCsM&ab_channel=DarwinTech
+
+# Day 3
+
+### Completed Tasks
+
+- Finish UI 90%
+- Basic Routing Added
+- Better file organization
+- Modular Desing
+- Proper Authentication and SignIn Page
+- Signin/Signout functionality
+
+### Notes / ToDo for Future Days
+
+- Finish UI to 100% _(Tabling and reflecting real data from database)_
+- Fetching data from Database using TRPC
+- SignOut Button to be moved to google profile tab
+- Table function with `TanStack`
+- Loading State
+- Learn when to migrate and push into database
+- Figure out appropriate schema for the project
+- ~~Figure out how to push data into the database <-- _Try to reverse engineer from scaffold how it works_~~
+- ~~Routing between DashboardPage and MainPage and AuthenticationPage~~
+- ~~Google Authentication (Disord authentiation currently and its disabled)~~
+- ~~Make usable authentication page~~
+- ~~Finish UI to 100% _(For features like starring base you can just not implement unless main function finished)_~~
+
+## Personal Thoughts
+
+Satisfied with how the frontend currently looks. Still some missing componets like the google tab but for now I want to try and focus on tabling next. Routing finished, try to use `<Link hred="">` to frontend redirects or use `userRouter` for more flexibility if required. Proper sign-in finished, didn't really understand exactly how it works with the predefined function but basically the `signin` page simply runs the function and the await from the server is controlled from `app/page.tsx` file. It just checks if the user has a session and if not redirect them to sign in. I've learned the proper file strucuture to accomodate **File Based Routing** and reorganized my files to look much better. I might have forgot to commit some things in different branches but oh well.
+
+Originally when I redirected the page towards the google signin, I used this `<Link href="/api/auth/signin">` which does work but you have to press another button to go select a google account. I tried to bypass it at first with `<Link href="/api/auth/signin/google">` but this gave an error and then the current solution is a better one since its automatically handled. I don't really understand how auth works, just that it has been configured in the project to function as intended which is amazing.
+
+A large part of time at first was used to try and figure out how exactly TRCP interacts between the backend and frontend. With my knowledge of _express.js_, it seems to simplify the calls required when communicating between the two containers while keeping it typesafe which supposedly makes it easier but with a little complexity (i.e. I have to learn a new library). From what I have messed around, `src/server/api/routers/post.ts` is where you handle backend calls. `publicProcedure` and `privateProcedure` is dependent if you are a verified user? This is all from the [video](https://www.youtube.com/watch?v=S6rcrkbsDI0) I watched. If you check the `hello` call, you can find it being used at `testPage.tsx` and sort of see how it works. Incase you are wondering what the `z` is, its shorthand for a kinda long piece of code which simply just does type validation on the input received. I still need to learn the synthax to figure out how exactly I can update the database which uses `.mutate` instead of a `.query`. You can use some of the sample queries and mutations in `post.ts`.
+
+## Resources:
+
+- https://www.youtube.com/watch?v=S6rcrkbsDI0

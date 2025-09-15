@@ -1,15 +1,11 @@
-import { Flex, TabNav, Tabs } from "@radix-ui/themes";
-import AirTableIcon from "../Atoms/AirTableIcon";
+import { Tabs } from "@radix-ui/themes";
+import AirTableIcon from "../atoms/AirTableIcon";
+import BaseTitle from "~/molecules/BaseTitle";
 
-export default function Header() {
+export default function BaseHeader() {
   return (
     <div className="flex h-[57px] flex-row items-center justify-between border-b border-stone-200 bg-white">
-      <div className="flex flex-row items-center gap-2 pl-4">
-        <div className="flex h-[30px] w-[30px] items-center justify-center rounded border border-yellow-700 bg-yellow-700 align-middle">
-          <AirTableIcon />
-        </div>
-        <div className="font-bold">Prototype</div>
-      </div>
+      <BaseTitle title="Prototype" />
       <Tabs.Root className="translate-y-2" defaultValue="data">
         <Tabs.List size="2" color="brown">
           <Tabs.Trigger value="data" className="space-y-2">
