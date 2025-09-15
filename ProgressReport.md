@@ -100,6 +100,8 @@ Originally when I redirected the page towards the google signin, I used this `<L
 
 A large part of time at first was used to try and figure out how exactly TRCP interacts between the backend and frontend. With my knowledge of _express.js_, it seems to simplify the calls required when communicating between the two containers while keeping it typesafe which supposedly makes it easier but with a little complexity (i.e. I have to learn a new library). From what I have messed around, `src/server/api/routers/post.ts` is where you handle backend calls. `publicProcedure` and `privateProcedure` is dependent if you are a verified user? This is all from the [video](https://www.youtube.com/watch?v=S6rcrkbsDI0) I watched. If you check the `hello` call, you can find it being used at `testPage.tsx` and sort of see how it works. Incase you are wondering what the `z` is, its shorthand for a kinda long piece of code which simply just does type validation on the input received. I still need to learn the synthax to figure out how exactly I can update the database which uses `.mutate` instead of a `.query`. You can use some of the sample queries and mutations in `post.ts`.
 
+Remember to add the new google environment var into vercel for deployment since ours is local `GOOGLE_CLIENT_ID` and the secret as well.
+
 ## Resources:
 
 - https://www.youtube.com/watch?v=S6rcrkbsDI0
