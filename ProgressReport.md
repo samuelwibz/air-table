@@ -66,7 +66,7 @@ Once I understand how to store the data appropriately, I can put in some buttons
 - https://www.youtube.com/watch?v=mBHzob0WYuc&t=258s
 - https://www.youtube.com/watch?v=2skJTEzFCsM&ab_channel=DarwinTech
 
-# Day 3
+# [Day 3](https://www.loom.com/share/0380bdadbb5a49d8a03166d0ea6c3992)
 
 ### Completed Tasks
 
