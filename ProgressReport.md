@@ -105,3 +105,9 @@ Remember to add the new google environment var into vercel for deployment since 
 ## Resources:
 
 - https://www.youtube.com/watch?v=S6rcrkbsDI0
+
+# Day 4
+
+Too tired
+
+# Day 5
