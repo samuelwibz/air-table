@@ -1,7 +1,7 @@
 import DashboardHeader from "~/organisms/DashboardHeader";
 import DashboardMainPanel from "~/templates/DashboardMainPanel";
 import DashboardSidePanel from "~/templates/DashboardSidePanel";
-import { api, HydrateClient } from "~/trpc/server";
+import { api, HydrateClient } from "~/trpc/server"; // server side TRPC
 import { auth } from "~/server/auth";
 
 export default async function DashboardPage() {

@@ -12,7 +12,7 @@ export default function DashboardMainPanel() {
   return (
     <div className="flex h-full flex-1 flex-col bg-[#F9FAFB] px-12 pt-8">
       <div className="flex pb-6 text-3xl font-bold">Home</div>
-      <div className="grid grid-cols-3">
+      <div className="grid grid-cols-3 gap-3">
         {(bases ?? []).map((base) => (
           <Link
             key={base.id}

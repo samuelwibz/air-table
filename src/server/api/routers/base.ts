@@ -21,6 +21,13 @@ export const baseRouter = createTRPCRouter({
         },
       });
     }),
+  deleteBase: protectedProcedure
+    .input(z.object({ id: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      return await ctx.db.base.delete({
+        where: { id: input.id },
+      });
+    }),
 });
 
 // getTableWithData: publicProcedure

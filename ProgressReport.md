@@ -111,3 +111,36 @@ Remember to add the new google environment var into vercel for deployment since 
 Too tired
 
 # Day 5
+
+### Completed Tasks
+
+- Basic table layout with `TanTable`
+- Create and Fetch Bases
+- Formatting new Schema
+- Table Formatting
+
+### Notes / ToDo for Future Days
+
+- Finish UI to 100% _(Tabling and reflecting real data from database)_
+- SignOut Button to be moved to google profile tab
+- Loading State
+- Learn when to migrate and push into database
+- Finish CRUD then start on the special features
+- Create View
+- Delete option when right click on a cell
+- Edit Cells
+- Filters and Group
+- Hide columns
+- ~~Table function with `TanStack`~~
+- ~~Figure out appropriate schema for the project~~
+- ~~Fetching data from Database using TRPC~~
+
+## Personal Thoughts
+
+Very bare bones [setup](https://www.youtube.com/watch?v=bExHLN0W91c) for clarity on TanStack Tables. Mostly used AI to help me get started with making CRUD operations and translating from SQL to Prsima Synthax. What took the most time was figuring out how TRPC works in the first place which was apparently a challenge. What i've done was created a new router `baseRouter` to keep all the base operations in that router specifically. The operations can then be found in `base.ts`. When you add a new router, you have to update `root.ts` of the new router. Then after that, you can start doing calls to the database from the frontend using ONLY SOME commands such as `useSuspenseQuery()` for CLIENT CODE. Server code is considered server if it contains special commands that are considered **server only** like `.query()` when fetching from a database. Anything without `"use client"` is essentially considered server.
+
+Once you done that, you need to make sure that your current session is not lost for the logged user when refreshing or doing anything. This is where you make sure you use `<HydrateClient>` and `prefretch()` (Which is server only command). Hydrate updates the data live and `prefetch()` retains the session during refresh.
+
+Learning TanStack table took a while since I've never made a real table in HTML and at first seemed a bit overwhelming. A large portion was also taken just reviewing database proeprties and stuff. I also manually pushed some data in the database to get sample data going.
+
+`faker.js` works on `<Table>` component but i haven't implemented it yet to the actual tables since I'm just working on being able to access bases based on the user you are. Randomly generated data seem to be easy to do so just making the functions to do it.
