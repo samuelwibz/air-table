@@ -1,3 +1,5 @@
+"use client";
+
 import {
   HomeIcon,
   StarIcon,
@@ -6,6 +8,10 @@ import {
   PlusIcon,
 } from "@radix-ui/react-icons";
 import DashboardSideButton from "~/molecules/DashboardSideButton";
+
+function onClick() {
+  return;
+}
 
 export default function DashboardSidePanel() {
   return (
@@ -27,7 +33,10 @@ export default function DashboardSidePanel() {
       </div>
       <div className="flex border-t border-stone-200">
         <button className="mt-4 mb-2 flex flex-1 cursor-pointer justify-center rounded bg-blue-500 text-white">
-          <div className="flex flex-row items-center justify-center gap-1 py-2">
+          <div
+            className="flex flex-row items-center justify-center gap-1 py-2"
+            onClick={onClick}
+          >
             <PlusIcon />
             <div className="text-sm"> Create</div>
           </div>

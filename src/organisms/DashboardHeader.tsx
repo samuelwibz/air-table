@@ -1,3 +1,4 @@
+"use client";
 import { HamburgerMenuIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { Box, TextField } from "@radix-ui/themes";
 import { signOut } from "next-auth/react";

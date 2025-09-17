@@ -1,7 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-return */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { z } from "zod";
 
 import {
@@ -19,28 +15,6 @@ export const postRouter = createTRPCRouter({
       };
     }),
 
-  create: protectedProcedure
-    .input(z.object({ name: z.string().min(1) }))
-    .mutation(async ({ ctx, input }) => {
-      return ctx.db.post.create({
-        data: {
-          name: input.name,
-          createdBy: { connect: { id: ctx.session.user.id } },
-        },
-      });
-    }),
-
-  getBasesByUser: protectedProcedure.query(async ({ ctx }) => {
-    // const userId = ctx.session.user.id; // 👈 guaranteed by protectedProcedure
-    const userId = ctx.session.user.id;
-    const bases = await ctx.db.base.findMany({
-      where: {
-        createdByUserId: userId,
-      },
-      // include: { tables: true },
-    });
-    return bases.length ? bases : null;
-  }),
   // getLatest: protectedProcedure.query(async ({ ctx }) => {
   //   const post = await ctx.db.post.findFirst({
   //     orderBy: { createdAt: "desc" },
@@ -88,3 +62,14 @@ export const postRouter = createTRPCRouter({
     return "you can now see this secret message!";
   }),
 });
+
+// create: protectedProcedure
+//   .input(z.object({ name: z.string().min(1) }))
+//   .mutation(async ({ ctx, input }) => {
+//     return ctx.db.post.create({
+//       data: {
+//         name: input.name,
+//         createdBy: { connect: { id: ctx.session.user.id } },
+//       },
+//     });
+//   }),
