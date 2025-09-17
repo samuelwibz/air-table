@@ -8,12 +8,20 @@ import {
   PlusIcon,
 } from "@radix-ui/react-icons";
 import DashboardSideButton from "~/molecules/DashboardSideButton";
-
-function onClick() {
-  return;
-}
+import { api } from "~/trpc/react";
 
 export default function DashboardSidePanel() {
+  const utils = api.useUtils();
+  const name = "Unknown";
+  const createBase = api.base.createBase.useMutation({
+    onSuccess: async () => {
+      await utils.base.invalidate();
+    },
+  });
+
+  function onClick() {
+    createBase.mutate({ text: name });
+  }
   return (
     <div className="box-content flex w-[275px] flex-col border-r border-stone-200 bg-white p-3">
       <div className="flex w-full flex-1 flex-col gap-1">

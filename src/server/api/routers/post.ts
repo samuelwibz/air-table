@@ -24,52 +24,18 @@ export const postRouter = createTRPCRouter({
   //   return post ?? null;
   // }),
 
-  // getTableWithData: publicProcedure
-  //   .input(z.object({ tableId: z.string() }))
-  //   .query(async ({ ctx, input }) => {
-  //     const table = await ctx.db.table.findUnique({
-  //       where: { id: input.tableId },
-  //       include: {
-  //         columns: { orderBy: { order: "asc" } },
-  //         rows: {
-  //           include: {
-  //             cell: true,
-  //           },
-  //         },
+  // create: protectedProcedure
+  //   .input(z.object({ name: z.string().min(1) }))
+  //   .mutation(async ({ ctx, input }) => {
+  //     return ctx.db.post.create({
+  //       data: {
+  //         name: input.name,
+  //         createdBy: { connect: { id: ctx.session.user.id } },
   //       },
   //     });
-
-  //     if (!table) return null;
-
-  //     // Transform into a row/column friendly shape
-  //     const rows = table.rows.map((row) => {
-  //       const rowData: Record<string, string> = {};
-  //       for (const cell of row.cell) {
-  //         rowData[cell.columnId] = cell.value;
-  //       }
-  //       return { id: row.id, ...rowData };
-  //     });
-
-  //     return {
-  //       id: table.id,
-  //       name: table.name,
-  //       columns: table.columns,
-  //       rows,
-  //     };
   //   }),
 
   getSecretMessage: protectedProcedure.query(() => {
     return "you can now see this secret message!";
   }),
 });
-
-// create: protectedProcedure
-//   .input(z.object({ name: z.string().min(1) }))
-//   .mutation(async ({ ctx, input }) => {
-//     return ctx.db.post.create({
-//       data: {
-//         name: input.name,
-//         createdBy: { connect: { id: ctx.session.user.id } },
-//       },
-//     });
-//   }),
