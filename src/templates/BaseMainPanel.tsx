@@ -10,8 +10,8 @@ export default function BaseMainPanel() {
       <div className="h-[32px] bg-amber-200">Panel1</div>
 
       <ViewBar />
-      {/* <TableTest /> */}
-      <Table />
+      <TableTest />
+      {/* <Table /> */}
     </div>
   );
 }
