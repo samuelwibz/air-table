@@ -1,5 +1,5 @@
-import { columns, type Table } from "./columns";
-import { DataTable } from "./data-table";
+import { columns, type Table } from "../molecules/columns";
+import { DataTable } from "../molecules/data-table";
 
 async function getData(): Promise<Table[]> {
   // Fetch data from your API here.

@@ -110,7 +110,7 @@ Remember to add the new google environment var into vercel for deployment since 
 
 Too tired
 
-# Day 5
+# [Day 5](https://www.loom.com/share/8d7f936599d14852ba36a096d452057f)
 
 ### Completed Tasks
 

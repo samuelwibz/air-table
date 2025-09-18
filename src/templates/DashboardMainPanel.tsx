@@ -2,6 +2,18 @@
 
 import Link from "next/link";
 import { api } from "~/trpc/react"; //react is the client side trpc, whilest server is server side
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "../components/ui/alert-dialog";
+import { Button } from "../components/ui/button";
 
 // export default async function Home() {
 // const { data, isLoading, error } = await api.post.getBasesByUser.query();
@@ -31,13 +43,14 @@ export default function DashboardMainPanel() {
 
         <Link
           href="/base" // will need to change based on database later
-          className="flex cursor-pointer items-center gap-4 rounded-lg border border-stone-200 bg-white p-4 shadow-sm transition-all duration-200 hover:shadow-md"
+          className="group flex cursor-pointer items-center gap-4 rounded-lg border border-stone-200 bg-white p-4 shadow-sm transition-all duration-200 hover:shadow-md"
         >
           <div className="size-[56px] rounded-2xl bg-black"></div>
           <div>
             <div>Example Base</div>
             <div> Date: x/x/x</div>
           </div>
+          <div className="opacity-0 group-hover:opacity-100"></div>
         </Link>
       </div>
     </div>
