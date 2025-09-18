@@ -144,3 +144,32 @@ Once you done that, you need to make sure that your current session is not lost 
 Learning TanStack table took a while since I've never made a real table in HTML and at first seemed a bit overwhelming. A large portion was also taken just reviewing database proeprties and stuff. I also manually pushed some data in the database to get sample data going.
 
 `faker.js` works on `<Table>` component but i haven't implemented it yet to the actual tables since I'm just working on being able to access bases based on the user you are. Randomly generated data seem to be easy to do so just making the functions to do it.
+
+# [Day 6](https://www.loom.com/share/48832b4dbf9e413ba2e80af45bc1b1f9)
+
+### Completed Tasks
+
+- Create base
+- Update Base
+- Rename Base
+- Delete Base
+
+### Notes / ToDo for Future Days
+
+- Finish UI to 100% _(Tabling and reflecting real data from database)_
+- SignOut Button to be moved to google profile tab
+- Loading State
+- Learn when to migrate and push into database
+- Finish CRUD then start on the special features
+- Create View
+- Delete option when right click on a cell
+- Edit Cells
+- Filters and Group
+- Hide columns
+- ~~Table function with `TanStack`~~
+- ~~Figure out appropriate schema for the project~~
+- ~~Fetching data from Database using TRPC~~
+
+## Personal Thoughts
+
+Had work today so didn't feel like learning or doing something complex. So I opted to just do some easier part of the code that I had to do instead. I just finished coding bases thats all. I need to figure out a more optimized approach to load in data since sending the query to the online database and waiting for feedback takes a while. I borrowed a lot of components from `Shadcn` which sort of made overlapping buttons but oh well. As long as its labeled properly it should be fine. Next day is gonna be another tiring day so not sure if i will be able to optimize my tabling or think of how to do it lol.
