@@ -1,46 +1,43 @@
+import Link from "next/link";
+
+import { useState } from "react";
+import { api } from "~/trpc/react";
+import type { Base } from "@prisma/client";
+import {
+  Cross2Icon,
+  HamburgerMenuIcon,
+  Pencil1Icon,
+} from "@radix-ui/react-icons";
+
+import { Button } from "~/components/ui/button";
+
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuPortal,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
+  // DropdownMenuLabel,
+  // DropdownMenuPortal,
+  // DropdownMenuSeparator,
+  // DropdownMenuShortcut,
+  // DropdownMenuSub,
+  // DropdownMenuSubContent,
+  // DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
-
-import { Button } from "~/components/ui/button";
-
-import Link from "next/link";
-import type { Base } from "@prisma/client";
-import {
-  Cross1Icon,
-  Cross2Icon,
-  HamburgerMenuIcon,
-  Pencil1Icon,
-} from "@radix-ui/react-icons";
-import { useState } from "react";
-import { api } from "~/trpc/react";
+import { Input } from "~/components/ui/input";
+import { useRouter } from "next/navigation";
+import { fa } from "@faker-js/faker";
 
 interface BaseObjectProps {
   data: Base;
 }
 
 export default function BaseObject({ data }: BaseObjectProps) {
-  // const [isEditing, IsEditing] = useState(false);
-  // const [name, setName] = useState(data.name);
+  const router = useRouter();
 
-  // const utils = api.useUtils();
-  // const updateBase = api.base.updateBase.useMutation({
-  //   onSuccess: () => {
-  //     utils.base.invalidate(); // refresh caches
-  //     IsEditing(false);
-  //   },
-  // });
+  const [isEditing, IsEditing] = useState(false);
+  const [name, setName] = useState(data.name);
 
   const utils = api.useUtils();
   const deleteBase = api.base.deleteBase.useMutation({
@@ -48,33 +45,45 @@ export default function BaseObject({ data }: BaseObjectProps) {
       await utils.base.invalidate();
     },
   });
+  const updateBase = api.base.updateBase.useMutation({
+    onSuccess: async () => {
+      await utils.base.invalidate(); // refresh caches
+      IsEditing(false);
+    },
+  });
 
-  function handleSave() {
-    console.log("This works!");
-    // updateBase.mutate({ id: data.id, name });
+  function save() {
+    updateBase.mutate({ id: data.id, text: name });
+    IsEditing(false);
   }
 
   return (
-    <Link
-      href={`/base/${data.id}`}
+    <div
+      onClick={() => !isEditing && router.push(`/base/${data.id}`)}
       className="relative flex cursor-pointer items-center gap-4 rounded-lg border border-stone-200 bg-white p-4 shadow-sm hover:shadow-md"
     >
       <div className="h-14 w-14 rounded-2xl bg-black"></div>
       <div>
-        {/* <input
-          className="border-b border-gray-400 font-semibold focus:outline-none"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") handleSave();
-            if (e.key === "Escape") {
-              setName(data.name);
-              IsEditing(false);
-            }
-          }}
-          autoFocus
-        /> */}
-        <div className="font-semibold">{data.name}</div>
+        {isEditing ? (
+          <Input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                save();
+              }
+              if (e.key === "Escape") {
+                setName(data.name);
+                IsEditing(false);
+              }
+            }}
+            autoFocus
+            onBlur={save}
+          />
+        ) : (
+          <div className="font-semibold">{data.name}</div>
+        )}
+        {/* <div className="font-semibold">{data.name}</div> */}
         <div className="text-sm text-gray-500">
           {new Date(data.createdAt).toLocaleString()}
         </div>
@@ -91,6 +100,7 @@ export default function BaseObject({ data }: BaseObjectProps) {
               <DropdownMenuItem
                 onClick={(e) => {
                   e.stopPropagation();
+                  IsEditing(true);
                 }}
               >
                 <Pencil1Icon /> Edit
@@ -109,6 +119,6 @@ export default function BaseObject({ data }: BaseObjectProps) {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-    </Link>
+    </div>
   );
 }
