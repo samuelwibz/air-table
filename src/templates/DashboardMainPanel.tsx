@@ -2,21 +2,6 @@
 
 import Link from "next/link";
 import { api } from "~/trpc/react"; //react is the client side trpc, whilest server is server side
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "../components/ui/alert-dialog";
-import { Button } from "../components/ui/button";
-
-// export default async function Home() {
-// const { data, isLoading, error } = await api.post.getBasesByUser.query();
 
 export default function DashboardMainPanel() {
   const [bases] = api.base.getBasesByUser.useSuspenseQuery();

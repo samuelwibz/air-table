@@ -9,7 +9,6 @@ import {
   StarIcon,
   Share2Icon,
   PersonIcon,
-  PlusIcon,
 } from "@radix-ui/react-icons";
 
 export default function DashboardSidePanel() {
