@@ -48,7 +48,7 @@ export default function CreateBaseButton({ onCreate }: CreateBaseButtonProps) {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="mb-2 grid gap-4">
+          <div className="my-5 grid gap-4">
             <div className="grid gap-3">
               <Label htmlFor="text">Title</Label>
               <Input id="text" name="text" />
@@ -59,7 +59,9 @@ export default function CreateBaseButton({ onCreate }: CreateBaseButtonProps) {
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
-            <Button type="submit">Create Base</Button>
+            <DialogClose asChild>
+              <Button type="submit">Create Base</Button>
+            </DialogClose>
           </DialogFooter>
         </form>
       </DialogContent>

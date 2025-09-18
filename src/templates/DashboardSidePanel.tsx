@@ -13,16 +13,11 @@ import {
 
 export default function DashboardSidePanel() {
   const utils = api.useUtils();
-  const name = "Unknown";
   const createBase = api.base.createBase.useMutation({
     onSuccess: async () => {
       await utils.base.invalidate();
     },
   });
-
-  function onClick() {
-    createBase.mutate({ text: name });
-  }
 
   return (
     <div className="box-content flex w-[275px] flex-col border-r border-stone-200 bg-white p-3">
