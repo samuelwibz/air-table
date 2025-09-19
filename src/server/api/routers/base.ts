@@ -2,7 +2,7 @@ import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "~/server/api/trpc";
 
 export const baseRouter = createTRPCRouter({
-  // Fetch all bases
+  //  Base: createdByUserId == User: id
   getBasesByUser: protectedProcedure.query(async ({ ctx }) => {
     const bases = await ctx.db.base.findMany({
       where: { createdByUserId: ctx.session.user.id },
@@ -22,6 +22,7 @@ export const baseRouter = createTRPCRouter({
       });
     }),
 
+  //  Base: id == Base: id
   deleteBase: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {
@@ -30,6 +31,7 @@ export const baseRouter = createTRPCRouter({
       });
     }),
 
+  //  Base: id == Base: id
   updateBase: protectedProcedure
     .input(z.object({ id: z.string(), text: z.string() }))
     .mutation(async ({ ctx, input }) => {

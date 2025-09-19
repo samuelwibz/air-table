@@ -13,7 +13,24 @@ import {
 
 export default function DashboardSidePanel() {
   const utils = api.useUtils();
+
   const createBase = api.base.createBase.useMutation({
+    //   async onMutate({ text }) {
+    //     await utils.base.getBasesByUser.cancel();
+    //     const prevData = utils.base.getBasesByUser.getData();
+    //     // Optimistic Update implementation
+    //     utils.base.getBasesByUser.setData(undefined, (old) =>
+    //       old ? [...old, text] : [text],
+    //     );
+    //     return { prevData };
+    //   },
+    //   onError(err, newBase, ctx) {
+    //     utils.base.getBasesByUser.setData(undefined, ctx?.prevData);
+    //   },
+    //   onSettled() {
+    //     void utils.base.getBasesByUser.invalidate();
+    //   },
+    // });
     onSuccess: async () => {
       await utils.base.invalidate();
     },

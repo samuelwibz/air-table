@@ -16,13 +16,6 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  // DropdownMenuLabel,
-  // DropdownMenuPortal,
-  // DropdownMenuSeparator,
-  // DropdownMenuShortcut,
-  // DropdownMenuSub,
-  // DropdownMenuSubContent,
-  // DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
 import { Input } from "~/components/ui/input";
@@ -42,10 +35,23 @@ export default function BaseObject({ data }: BaseObjectProps) {
   const utils = api.useUtils();
 
   const deleteBase = api.base.deleteBase.useMutation({
-    onSuccess: async () => {
-      await utils.base.invalidate();
+    async onMutate({ id }) {
+      await utils.base.getBasesByUser.cancel();
+      const prevData = utils.base.getBasesByUser.getData();
+      // Optimistic Update implementation
+      utils.base.getBasesByUser.setData(undefined, (old) =>
+        old ? old.filter((base) => base.id !== id) : [],
+      );
+      return { prevData };
+    },
+    onError(err, newBase, ctx) {
+      utils.base.getBasesByUser.setData(undefined, ctx?.prevData);
+    },
+    onSettled() {
+      void utils.base.getBasesByUser.invalidate();
     },
   });
+
   const updateBase = api.base.updateBase.useMutation({
     async onMutate(newBase) {
       await utils.base.getBasesByUser.cancel();
@@ -101,7 +107,6 @@ export default function BaseObject({ data }: BaseObjectProps) {
         ) : (
           <div className="font-semibold">{data.name}</div>
         )}
-        {/* <div className="font-semibold">{data.name}</div> */}
         <div className="text-sm text-gray-500">
           {new Date(data.createdAt).toLocaleString()}
         </div>

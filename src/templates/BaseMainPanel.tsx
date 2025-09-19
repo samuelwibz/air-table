@@ -1,16 +1,30 @@
-import Table from "~/organisms/Table";
+"use client";
+
 import BaseHeader from "../organisms/BaseHeader";
 import ViewBar from "~/organisms/ViewBar";
 import TableTest from "~/organisms/TableTest";
+import { api } from "~/trpc/react";
+import { table } from "console";
+import TableList from "~/organisms/TableList";
+import { useState } from "react";
 
-export default function BaseMainPanel() {
+interface BaseMainPanelProps {
+  currentBase: string;
+}
+
+export default function BaseMainPanel({ currentBase }: BaseMainPanelProps) {
+  const [tables] = api.table.getTables.useSuspenseQuery({ id: currentBase });
+  const tableContent = api.table.getTableContent.useSuspenseQuery({
+    id: currentBase,
+  });
+  const [select, setSelect] = useState(tables[0]);
   return (
     <div id="mainPanel" className="flex w-full flex-col">
       <BaseHeader />
-      <div className="h-[32px] bg-amber-200">Panel1</div>
+      <TableList tables={tables} />
 
       <ViewBar />
-      <TableTest />
+      {/* <TableTest /> */}
       {/* <Table /> */}
     </div>
   );
