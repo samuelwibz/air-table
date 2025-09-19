@@ -1,6 +1,10 @@
 import type { Cell, Column, Row } from "@prisma/client";
-import { columns, makeColumnDefs, type Table } from "../molecules/columns";
-import { DataTable } from "../molecules/data-table";
+import {
+  columns,
+  makeColumnDefs,
+  type Table,
+} from "../../molecules/base/columns";
+import { DataTable } from "../../molecules/base/data-table";
 import type { ColumnDef } from "@tanstack/react-table";
 
 // async function getData(): Promise<Table[]> {

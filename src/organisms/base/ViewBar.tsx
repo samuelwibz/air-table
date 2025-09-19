@@ -3,7 +3,7 @@ import {
   HamburgerMenuIcon,
   MagnifyingGlassIcon,
 } from "@radix-ui/react-icons";
-import ViewBarButtons from "~/molecules/ViewBarButtons";
+import ViewBarButtons from "~/molecules/base/ViewBarButtons";
 
 export default function ViewBar() {
   return (

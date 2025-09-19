@@ -1,11 +1,11 @@
 "use client";
 
-import BaseHeader from "../organisms/BaseHeader";
-import ViewBar from "~/organisms/ViewBar";
-import Table from "~/organisms/TableTest";
+import BaseHeader from "../../organisms/base/BaseHeader";
+import ViewBar from "~/organisms/base/ViewBar";
+import Table from "~/organisms/base/TableTest";
 import { api } from "~/trpc/react";
 import { table } from "console";
-import TableList from "~/organisms/TableList";
+import TableList from "~/organisms/base/TableList";
 import { useState } from "react";
 
 interface BaseMainPanelProps {

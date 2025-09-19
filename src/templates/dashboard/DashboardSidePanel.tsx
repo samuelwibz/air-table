@@ -1,7 +1,7 @@
 "use client";
 
-import CreateBaseButton from "~/molecules/CreateBaseButton";
-import DashboardSideButton from "~/molecules/DashboardSideButton";
+import CreateBaseButton from "~/molecules/dashboard/CreateBaseButton";
+import DashboardSideButton from "~/molecules/dashboard/DashboardSideButton";
 import { api } from "~/trpc/react";
 import { useBaseMutations } from "~/app/hooks/baseMutations";
 import {

@@ -1,5 +1,5 @@
-import BaseMainPanel from "../../../templates/BaseMainPanel";
-import BaseSidePanel from "../../../templates/BaseSidePanel";
+import BaseMainPanel from "../../../templates/base/BaseMainPanel";
+import BaseSidePanel from "../../../templates/base/BaseSidePanel";
 import { api, HydrateClient } from "~/trpc/server"; // server side TRPC
 import { auth } from "~/server/auth";
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import AirTableIcon from "../atoms/AirTableIcon";
+import AirTableIcon from "../../atoms/AirTableIcon";
 
 export default function BaseSidePanel() {
   return (
