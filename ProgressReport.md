@@ -173,3 +173,31 @@ Learning TanStack table took a while since I've never made a real table in HTML 
 ## Personal Thoughts
 
 Had work today so didn't feel like learning or doing something complex. So I opted to just do some easier part of the code that I had to do instead. I just finished coding bases thats all. I need to figure out a more optimized approach to load in data since sending the query to the online database and waiting for feedback takes a while. I borrowed a lot of components from `Shadcn` which sort of made overlapping buttons but oh well. As long as its labeled properly it should be fine. Next day is gonna be another tiring day so not sure if i will be able to optimize my tabling or think of how to do it lol.
+
+# [Day 7](https://www.loom.com/share/dc609bc5517042998968c48155728d33)
+
+### Completed Tasks
+
+- Some Optimistic Updates
+- Display Tables + Required CRUD
+- Add Rows
+- Organize Code
+
+### Notes / ToDo for Future Days
+
+- Finish UI to 100% _(Tabling and reflecting real data from database)_
+- SignOut Button to be moved to google profile tab
+- Loading State
+- Learn when to migrate and push into database
+- Finish CRUD then start on the special features
+- Create View
+- Delete option when right click on a cell
+- Edit Cells
+- Filters and Group
+- Hide columns
+
+## Personal Thoughts
+
+The entire day felt like I was fighting my code so wasn't the happiest. The challening part was first figuring out how optimistic updates worked, then it was creating hooks for a cleaner organization for creating queries to the db. Then it was figuring out how to create placeholder data for the table together with its cells which i will have to optimize at some point. A lot of it takes so long because I dont know what the best practice or common practices are to create these and then there is just the large amount of code that I have to learn because I'm not familiar with working with the methods and trying to decipher this component library i imported which I will have to modify to fit the look of the table I want. Then there is the typesafe issues that I stumble as I code which makes me slowdown. So annoying. Then theres me getting confused with so much files i need open at a time.
+
+I hate this backend shit bro. Anyway Ill have to create optimistic updates for the creation of things which shouldnt be that hard? knowing how to cache it will be hard for the big creates maybe i can try a split it (dk how). The next step is to integrate faker.js and adding columns whilst also figuring out styling.

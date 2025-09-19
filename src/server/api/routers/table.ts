@@ -42,4 +42,28 @@ export const tableRouter = createTRPCRouter({
         cells: table.rows.flatMap((r) => r.cell),
       };
     }),
+
+  createRow: protectedProcedure
+    .input(
+      z.object({
+        tableId: z.string(), // which table the row belongs to
+        columns: z.array(z.string()), // list of column IDs (accessor keys)
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      const row = await ctx.db.row.create({
+        data: {
+          tableId: input.tableId,
+        },
+      });
+      const cells = await ctx.db.cell.createMany({
+        data: input.columns.map((colId) => ({
+          rowId: row.id,
+          columnId: colId,
+          value: "placeholder", // or random value
+        })),
+      });
+
+      return { row, cells };
+    }),
 });

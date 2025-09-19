@@ -11,7 +11,7 @@ export default async function MainPage({ params }: MainPageProps) {
   // const session = await auth();
 
   // if (session?.user) {
-  //   void api.base.getBasesByUser.prefetch();
+  //   void api.table.getTableContent.prefetch();
   // }
 
   return (

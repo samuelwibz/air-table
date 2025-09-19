@@ -16,20 +16,39 @@ import {
   TableRow,
 } from "../../components/ui/table";
 
+import { useTableMutations } from "~/app/hooks/tableMutations";
+import type { Column } from "@prisma/client";
+
 interface DataTableProps<TData, TValue> {
+  tableId: string;
   columns: ColumnDef<TData, TValue>[];
+  realColumns: Column[];
   data: TData[];
 }
 
 export function DataTable<TData, TValue>({
+  tableId,
   columns,
+  realColumns,
   data,
 }: DataTableProps<TData, TValue>) {
+  // Please try to reduce repeated values being sent
+  // Remove the columns and realColumn and try to convert to one
+  // Because we know the columns, we have the tableId so can be removed too
+
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
+
+  const { createRow } = useTableMutations();
+
+  function addRow() {
+    // const columnIds: [string] = columns.slice(1).map((col) => col.accessorKey);
+    const columnIds = realColumns.map((col) => col.id);
+    createRow.mutate({ tableId: tableId, columns: columnIds });
+  }
 
   return (
     <div className="overflow-hidden">
@@ -49,9 +68,11 @@ export function DataTable<TData, TValue>({
                   </TableHead>
                 );
               })}
+              {/* <TableHead className="border-0">+</TableHead> */}
             </TableRow>
           ))}
         </TableHeader>
+
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
@@ -74,10 +95,10 @@ export function DataTable<TData, TValue>({
             </TableRow>
           )}
           <TableRow>
-            <TableCell>+</TableCell>
-            {/* {columns.slice(1).map((col) => (
-              <TableCell key={col.id}></TableCell>
-            ))} */}
+            <TableCell className="cursor-pointer" onClick={addRow}>
+              +
+            </TableCell>
+            <TableCell colSpan={columns.length - 1}></TableCell>
           </TableRow>
         </TableBody>
       </Table>

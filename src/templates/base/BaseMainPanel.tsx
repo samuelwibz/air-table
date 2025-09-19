@@ -8,6 +8,7 @@ import { api } from "~/trpc/react";
 import TableList from "~/organisms/base/TableList";
 import { useState } from "react";
 import type { Table } from "@prisma/client";
+import { table } from "console";
 
 interface BaseMainPanelProps {
   currentBase: string;
@@ -27,6 +28,7 @@ export default function BaseMainPanel({ currentBase }: BaseMainPanelProps) {
       <ViewBar />
       {tableContent && (
         <TableDisplay
+          tableId={tableContent.tableId}
           columns={tableContent.columns}
           rows={tableContent.rows}
           cells={tableContent.cells}
