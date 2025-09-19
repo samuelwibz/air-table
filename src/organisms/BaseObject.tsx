@@ -40,15 +40,33 @@ export default function BaseObject({ data }: BaseObjectProps) {
   const [name, setName] = useState(data.name);
 
   const utils = api.useUtils();
+
   const deleteBase = api.base.deleteBase.useMutation({
     onSuccess: async () => {
       await utils.base.invalidate();
     },
   });
   const updateBase = api.base.updateBase.useMutation({
-    onSuccess: async () => {
-      await utils.base.invalidate(); // refresh caches
-      IsEditing(false);
+    async onMutate(newBase) {
+      await utils.base.getBasesByUser.cancel();
+      const prevData = utils.base.getBasesByUser.getData();
+      // Optimistic Update implementation
+      utils.base.getBasesByUser.setData(undefined, (old) =>
+        old
+          ? old.map((base) =>
+              base.id === newBase.id ? { ...base, name: newBase.text } : base,
+            )
+          : [],
+      );
+      return { prevData };
+    },
+    onError(err, newBase, ctx) {
+      // If the mutation fails, use the context-value from onMutate
+      utils.base.getBasesByUser.setData(undefined, ctx?.prevData);
+    },
+    onSettled() {
+      // Sync with server once mutation has settled
+      void utils.base.getBasesByUser.invalidate();
     },
   });
 
