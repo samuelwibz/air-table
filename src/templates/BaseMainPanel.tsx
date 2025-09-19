@@ -24,7 +24,7 @@ export default function BaseMainPanel({ currentBase }: BaseMainPanelProps) {
       <TableList tables={tables} />
 
       <ViewBar />
-      {/* <TableTest /> */}
+      <TableTest />
       {/* <Table /> */}
     </div>
   );
