@@ -1,6 +1,6 @@
-import DashboardHeader from "~/organisms/DashboardHeader";
-import DashboardMainPanel from "~/templates/DashboardMainPanel";
-import DashboardSidePanel from "~/templates/DashboardSidePanel";
+import DashboardHeader from "~/organisms/dashboard/DashboardHeader";
+import DashboardMainPanel from "~/templates/dashboard/DashboardMainPanel";
+import DashboardSidePanel from "~/templates/dashboard/DashboardSidePanel";
 import { api, HydrateClient } from "~/trpc/server"; // server side TRPC
 import { auth } from "~/server/auth";
 

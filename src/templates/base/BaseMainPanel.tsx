@@ -2,11 +2,12 @@
 
 import BaseHeader from "../../organisms/base/BaseHeader";
 import ViewBar from "~/organisms/base/ViewBar";
-import Table from "~/organisms/base/TableTest";
+import TableDisplay from "~/organisms/base/TableDisplay";
 import { api } from "~/trpc/react";
-import { table } from "console";
+// import { table } from "console";
 import TableList from "~/organisms/base/TableList";
 import { useState } from "react";
+import type { Table } from "@prisma/client";
 
 interface BaseMainPanelProps {
   currentBase: string;
@@ -14,17 +15,18 @@ interface BaseMainPanelProps {
 
 export default function BaseMainPanel({ currentBase }: BaseMainPanelProps) {
   const [tables] = api.table.getTables.useSuspenseQuery({ id: currentBase });
+  const [select, setSelect] = useState<Table | undefined>(tables[0]);
+
   const [tableContent] = api.table.getTableContent.useSuspenseQuery({
-    id: currentBase,
+    id: select?.id,
   });
-  const [select, setSelect] = useState(tables[0]);
   return (
     <div id="mainPanel" className="flex w-full flex-col">
       <BaseHeader />
-      <TableList tables={tables} />
+      <TableList tables={tables} setSelect={setSelect} />
       <ViewBar />
       {tableContent && (
-        <Table
+        <TableDisplay
           columns={tableContent.columns}
           rows={tableContent.rows}
           cells={tableContent.cells}
