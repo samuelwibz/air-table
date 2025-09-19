@@ -15,7 +15,7 @@ export default function DashboardMainPanel() {
           <BaseObject key={base.id} data={base} />
         ))}
 
-        <Link
+        {/* <Link
           href="/base" // will need to change based on database later
           className="group flex cursor-pointer items-center gap-4 rounded-lg border border-stone-200 bg-white p-4 shadow-sm transition-all duration-200 hover:shadow-md"
         >
@@ -25,7 +25,7 @@ export default function DashboardMainPanel() {
             <div> Date: x/x/x</div>
           </div>
           <div className="opacity-0 group-hover:opacity-100"></div>
-        </Link>
+        </Link> */}
       </div>
     </div>
   );

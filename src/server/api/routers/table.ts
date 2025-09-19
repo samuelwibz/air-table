@@ -27,22 +27,19 @@ export const tableRouter = createTRPCRouter({
 
       if (!table) return null;
 
-      const view = table.rows.map((row) => {
-        const rowCells = table.columns.map((col) => {
-          return row.cell.find((c) => c.columnId === col.id)?.value ?? "";
-        });
-        return { rowId: row.id, cells: rowCells };
-      });
+      //   const view = table.rows.map((row) => {
+      //     const rowCells = table.columns.map((col) => {
+      //       return row.cell.find((c) => c.columnId === col.id)?.value ?? "";
+      //     });
+      //     return { rowId: row.id, cells: rowCells };
+      //   });
 
       return {
         tableId: table.id,
         tableName: table.name,
-        columns: table.columns.map((c) => ({
-          id: c.id,
-          name: c.name,
-          type: c.type,
-        })),
-        rows: view,
+        columns: table.columns,
+        rows: table.rows,
+        cells: table.rows.flatMap((r) => r.cell),
       };
     }),
 });

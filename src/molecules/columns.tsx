@@ -1,32 +1,30 @@
-"use client";
-
+import type { Column } from "@prisma/client";
 import type { ColumnDef } from "@tanstack/react-table";
 
-// This type is used to define the shape of our data.
-// You can use a Zod schema here if you want.
-export type Table = {
-  id: string;
-  amount: number;
-  status: "pending" | "processing" | "success" | "failed";
-  email: string;
-};
-
-export const columns: ColumnDef<Table>[] = [
-  {
-    id: "index",
-    header: "#",
-    cell: ({ row }) => row.index + 1, // show row index
-  },
-  {
-    accessorKey: "status",
-    header: "Status",
-  },
-  {
-    accessorKey: "email",
-    header: "Email",
-  },
-  {
-    accessorKey: "amount",
-    header: "Amount",
-  },
-];
+// Suppose your rows are { [columnId: string]: string }
+export function makeColumnDefs(columns: Column[]): ColumnDef<any>[] {
+  return columns.map((col) => ({
+    accessorKey: col.id, // use column.id to match data keys
+    header: col.name, // display the name in the table header
+    cell: ({ row }) => row.getValue(col.id), // get value by column id
+  }));
+}
+// const columns: ColumnDef<Column>[] = [
+//   {
+//     id: "index",
+//     header: "#",
+//     cell: ({ row }) => row.index + 1, // show row index
+//   },
+//   {
+//     accessorKey: "status",
+//     header: "Status",
+//   },
+//   {
+//     accessorKey: "email",
+//     header: "Email",
+//   },
+//   {
+//     accessorKey: "amount",
+//     header: "Amount",
+//   },
+// ];
