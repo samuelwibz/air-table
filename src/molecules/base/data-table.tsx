@@ -75,9 +75,9 @@ export function DataTable<TData, TValue>({
           )}
           <TableRow>
             <TableCell>+</TableCell>
-            {columns.slice(1).map((col) => (
+            {/* {columns.slice(1).map((col) => (
               <TableCell key={col.id}></TableCell>
-            ))}
+            ))} */}
           </TableRow>
         </TableBody>
       </Table>

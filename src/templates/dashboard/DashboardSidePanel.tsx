@@ -33,7 +33,11 @@ export default function DashboardSidePanel() {
         />
       </div>
       <div className="flex border-t border-stone-200">
-        <CreateBaseButton onCreate={(data) => createBase.mutate(data)} />
+        <CreateBaseButton
+          onCreate={(data) => {
+            createBase.mutate(data);
+          }}
+        />
       </div>
     </div>
   );

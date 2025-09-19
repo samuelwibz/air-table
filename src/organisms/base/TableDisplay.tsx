@@ -34,9 +34,10 @@ export default function TableDisplay({ columns, rows, cells }: TableProps) {
       const cell = cells.find(
         (c) => c.rowId === row.id && c.columnId === col.id,
       );
-      flattened[col.name] = cell?.value ?? "";
+      flattened[col.id] = cell?.value ?? "";
     });
-
+    console.log(JSON.stringify(columnDefs));
+    console.log(JSON.stringify(flattened));
     return flattened;
   });
 
