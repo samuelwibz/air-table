@@ -181,6 +181,7 @@ Had work today so didn't feel like learning or doing something complex. So I opt
 - Some Optimistic Updates
 - Display Tables + Required CRUD
 - Add Rows
+- Routing to carry baseid
 - Organize Code
 
 ### Notes / ToDo for Future Days
