@@ -3,9 +3,13 @@ import BaseSidePanel from "../../../templates/base/BaseSidePanel";
 import { api, HydrateClient } from "~/trpc/server"; // server side TRPC
 import { auth } from "~/server/auth";
 
-export default async function MainPage({ params }: { params: { id: string } }) {
-  // const session = await auth();
+interface MainPageProps {
+  params: Promise<{ id: string }>;
+}
 
+export default async function MainPage({ params }: MainPageProps) {
+  // const session = await auth();
+  const { id } = await params;
   // if (session?.user) {
   //   void api.table.getTableContent.prefetch();
   // }
@@ -14,7 +18,7 @@ export default async function MainPage({ params }: { params: { id: string } }) {
     <HydrateClient>
       <div className="flex h-screen flex-row">
         <BaseSidePanel />
-        <BaseMainPanel currentBase={params.id} />
+        <BaseMainPanel currentBase={id} />
       </div>
     </HydrateClient>
   );

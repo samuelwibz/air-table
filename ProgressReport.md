@@ -202,3 +202,11 @@ Had work today so didn't feel like learning or doing something complex. So I opt
 The entire day felt like I was fighting my code so wasn't the happiest. The challening part was first figuring out how optimistic updates worked, then it was creating hooks for a cleaner organization for creating queries to the db. Then it was figuring out how to create placeholder data for the table together with its cells which i will have to optimize at some point. A lot of it takes so long because I dont know what the best practice or common practices are to create these and then there is just the large amount of code that I have to learn because I'm not familiar with working with the methods and trying to decipher this component library i imported which I will have to modify to fit the look of the table I want. Then there is the typesafe issues that I stumble as I code which makes me slowdown. So annoying. Then theres me getting confused with so much files i need open at a time.
 
 I hate this backend shit bro. Anyway Ill have to create optimistic updates for the creation of things which shouldnt be that hard? knowing how to cache it will be hard for the big creates maybe i can try a split it (dk how). The next step is to integrate faker.js and adding columns whilst also figuring out styling.
+
+# Day 8
+
+## Changes
+
+Just some small fixes since deployment isnt working
+ran `npx @next/codemod@canary next-async-request-api` for deployment issues
+Refer to this [thread](https://github.com/vercel/next.js/discussions/80494)
