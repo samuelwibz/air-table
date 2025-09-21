@@ -3,12 +3,7 @@ import BaseSidePanel from "../../../templates/base/BaseSidePanel";
 import { api, HydrateClient } from "~/trpc/server"; // server side TRPC
 import { auth } from "~/server/auth";
 
-type Props = {
-  params: { id: string };
-  searchParams?: Record<string, string | string[] | undefined>;
-};
-
-export default async function MainPage({ params }: Props) {
+export default async function MainPage({ params }: { params: { id: string } }) {
   // const session = await auth();
 
   // if (session?.user) {
