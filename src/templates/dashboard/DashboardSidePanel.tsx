@@ -1,13 +1,19 @@
+"use client";
+
+import CreateBaseButton from "~/molecules/dashboard/CreateBaseButton";
+import DashboardSideButton from "~/molecules/dashboard/DashboardSideButton";
+import { api } from "~/trpc/react";
+import { useBaseMutations } from "~/app/hooks/baseMutations";
 import {
   HomeIcon,
   StarIcon,
   Share2Icon,
   PersonIcon,
-  PlusIcon,
 } from "@radix-ui/react-icons";
-import DashboardSideButton from "~/molecules/DashboardSideButton";
 
 export default function DashboardSidePanel() {
+  const { createBase } = useBaseMutations();
+
   return (
     <div className="box-content flex w-[275px] flex-col border-r border-stone-200 bg-white p-3">
       <div className="flex w-full flex-1 flex-col gap-1">
@@ -26,12 +32,11 @@ export default function DashboardSidePanel() {
         />
       </div>
       <div className="flex border-t border-stone-200">
-        <button className="mt-4 mb-2 flex flex-1 cursor-pointer justify-center rounded bg-blue-500 text-white">
-          <div className="flex flex-row items-center justify-center gap-1 py-2">
-            <PlusIcon />
-            <div className="text-sm"> Create</div>
-          </div>
-        </button>
+        <CreateBaseButton
+          onCreate={(data) => {
+            createBase.mutate(data);
+          }}
+        />
       </div>
     </div>
   );

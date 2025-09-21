@@ -1,6 +1,6 @@
 import { Tabs } from "@radix-ui/themes";
-import AirTableIcon from "../atoms/AirTableIcon";
-import BaseTitle from "~/molecules/BaseTitle";
+import AirTableIcon from "../../atoms/AirTableIcon";
+import BaseTitle from "~/molecules/dashboard/BaseTitle";
 
 export default function BaseHeader() {
   return (

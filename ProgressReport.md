@@ -105,3 +105,108 @@ Remember to add the new google environment var into vercel for deployment since 
 ## Resources:
 
 - https://www.youtube.com/watch?v=S6rcrkbsDI0
+
+# Day 4
+
+Too tired
+
+# [Day 5](https://www.loom.com/share/8d7f936599d14852ba36a096d452057f)
+
+### Completed Tasks
+
+- Basic table layout with `TanTable`
+- Create and Fetch Bases
+- Formatting new Schema
+- Table Formatting
+
+### Notes / ToDo for Future Days
+
+- Finish UI to 100% _(Tabling and reflecting real data from database)_
+- SignOut Button to be moved to google profile tab
+- Loading State
+- Learn when to migrate and push into database
+- Finish CRUD then start on the special features
+- Create View
+- Delete option when right click on a cell
+- Edit Cells
+- Filters and Group
+- Hide columns
+- ~~Table function with `TanStack`~~
+- ~~Figure out appropriate schema for the project~~
+- ~~Fetching data from Database using TRPC~~
+
+## Personal Thoughts
+
+Very bare bones [setup](https://www.youtube.com/watch?v=bExHLN0W91c) for clarity on TanStack Tables. Mostly used AI to help me get started with making CRUD operations and translating from SQL to Prsima Synthax. What took the most time was figuring out how TRPC works in the first place which was apparently a challenge. What i've done was created a new router `baseRouter` to keep all the base operations in that router specifically. The operations can then be found in `base.ts`. When you add a new router, you have to update `root.ts` of the new router. Then after that, you can start doing calls to the database from the frontend using ONLY SOME commands such as `useSuspenseQuery()` for CLIENT CODE. Server code is considered server if it contains special commands that are considered **server only** like `.query()` when fetching from a database. Anything without `"use client"` is essentially considered server.
+
+Once you done that, you need to make sure that your current session is not lost for the logged user when refreshing or doing anything. This is where you make sure you use `<HydrateClient>` and `prefretch()` (Which is server only command). Hydrate updates the data live and `prefetch()` retains the session during refresh.
+
+Learning TanStack table took a while since I've never made a real table in HTML and at first seemed a bit overwhelming. A large portion was also taken just reviewing database proeprties and stuff. I also manually pushed some data in the database to get sample data going.
+
+`faker.js` works on `<Table>` component but i haven't implemented it yet to the actual tables since I'm just working on being able to access bases based on the user you are. Randomly generated data seem to be easy to do so just making the functions to do it.
+
+# [Day 6](https://www.loom.com/share/48832b4dbf9e413ba2e80af45bc1b1f9)
+
+### Completed Tasks
+
+- Create base
+- Update Base
+- Rename Base
+- Delete Base
+
+### Notes / ToDo for Future Days
+
+- Finish UI to 100% _(Tabling and reflecting real data from database)_
+- SignOut Button to be moved to google profile tab
+- Loading State
+- Learn when to migrate and push into database
+- Finish CRUD then start on the special features
+- Create View
+- Delete option when right click on a cell
+- Edit Cells
+- Filters and Group
+- Hide columns
+- ~~Table function with `TanStack`~~
+- ~~Figure out appropriate schema for the project~~
+- ~~Fetching data from Database using TRPC~~
+
+## Personal Thoughts
+
+Had work today so didn't feel like learning or doing something complex. So I opted to just do some easier part of the code that I had to do instead. I just finished coding bases thats all. I need to figure out a more optimized approach to load in data since sending the query to the online database and waiting for feedback takes a while. I borrowed a lot of components from `Shadcn` which sort of made overlapping buttons but oh well. As long as its labeled properly it should be fine. Next day is gonna be another tiring day so not sure if i will be able to optimize my tabling or think of how to do it lol.
+
+# [Day 7](https://www.loom.com/share/dc609bc5517042998968c48155728d33)
+
+### Completed Tasks
+
+- Some Optimistic Updates
+- Display Tables + Required CRUD
+- Add Rows
+- Routing to carry baseid
+- Organize Code
+
+### Notes / ToDo for Future Days
+
+- Finish UI to 100% _(Tabling and reflecting real data from database)_
+- SignOut Button to be moved to google profile tab
+- Loading State
+- Learn when to migrate and push into database
+- Finish CRUD then start on the special features
+- Create View
+- Delete option when right click on a cell
+- Edit Cells
+- Filters and Group
+- Hide columns
+
+## Personal Thoughts
+
+The entire day felt like I was fighting my code so wasn't the happiest. The challening part was first figuring out how optimistic updates worked, then it was creating hooks for a cleaner organization for creating queries to the db. Then it was figuring out how to create placeholder data for the table together with its cells which i will have to optimize at some point. A lot of it takes so long because I dont know what the best practice or common practices are to create these and then there is just the large amount of code that I have to learn because I'm not familiar with working with the methods and trying to decipher this component library i imported which I will have to modify to fit the look of the table I want. Then there is the typesafe issues that I stumble as I code which makes me slowdown. So annoying. Then theres me getting confused with so much files i need open at a time.
+
+I hate this backend shit bro. Anyway Ill have to create optimistic updates for the creation of things which shouldnt be that hard? knowing how to cache it will be hard for the big creates maybe i can try a split it (dk how). The next step is to integrate faker.js and adding columns whilst also figuring out styling.
+
+# Day 8
+
+## Changes
+
+Just some small fixes since deployment isnt working
+ran `npx @next/codemod@canary next-async-request-api` for deployment issues
+Refer to this [thread](https://github.com/vercel/next.js/discussions/80494)
