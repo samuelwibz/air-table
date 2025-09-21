@@ -1,8 +1,8 @@
 import type { Column } from "@prisma/client";
 import type { ColumnDef } from "@tanstack/react-table";
 
-export function makeColumnDefs(columns: Column[]): ColumnDef<any>[] {
-  const indexColumn: ColumnDef<any> = {
+export function makeColumnDefs(columns: Column[]): ColumnDef<unknown>[] {
+  const indexColumn: ColumnDef<unknown> = {
     accessorKey: "index",
     header: "#",
     cell: ({ row }) => row.index + 1, // show row index

@@ -1,7 +1,6 @@
 import type { Cell, Column, Row } from "@prisma/client";
 import { makeColumnDefs } from "../../molecules/base/columns";
 import { DataTable } from "../../molecules/base/data-table";
-import type { ColumnDef } from "@tanstack/react-table";
 
 // format of data
 //     [{

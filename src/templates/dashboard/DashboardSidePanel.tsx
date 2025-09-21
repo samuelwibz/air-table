@@ -12,7 +12,6 @@ import {
 } from "@radix-ui/react-icons";
 
 export default function DashboardSidePanel() {
-  const utils = api.useUtils();
   const { createBase } = useBaseMutations();
 
   return (

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import BaseObject from "~/organisms/dashboard/BaseObject";
 import { api } from "~/trpc/react"; //react is the client side trpc, whilest server is server side
 
