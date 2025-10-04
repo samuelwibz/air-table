@@ -32,6 +32,9 @@ export default function CreateBaseButton({ onCreate }: CreateBaseButtonProps) {
       </DialogTrigger>
 
       <DialogContent className="sm:max-w-[425px]">
+        {/* REVIEW: This is an uncontrolled form. In React, it's standard practice to use controlled components,
+            where the component's state is the single source of truth for the input's value.
+            You should use the `useState` hook to manage the input's value and update it with an `onChange` handler. */}
         <form
           className="flex flex-1 flex-col"
           onSubmit={(e) => {

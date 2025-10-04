@@ -10,6 +10,11 @@ export function useBaseMutations() {
     },
   });
 
+  // REVIEW: This optimistic update implementation is incorrect for a `create` mutation.
+  // You cannot add the new item to the cache without a proper ID, as `text` is not a valid `Base` object.
+  // This will cause UI errors when trying to interact with the optimistically added item.
+  // Remove this commented-out code or implement it correctly by generating a temporary client-side ID.
+
   //   async onMutate({ text }) {
   //     await utils.base.getBasesByUser.cancel();
   //     const prevData = utils.base.getBasesByUser.getData();
@@ -35,8 +40,8 @@ export function useBaseMutations() {
       utils.base.getBasesByUser.setData(undefined, (old) =>
         old
           ? old.map((base) =>
-              base.id === newBase.id ? { ...base, name: newBase.text } : base,
-            )
+            base.id === newBase.id ? { ...base, name: newBase.text } : base,
+          )
           : [],
       );
       return { prevData };

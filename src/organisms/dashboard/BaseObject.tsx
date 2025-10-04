@@ -19,7 +19,7 @@ import {
 import { Input } from "~/components/ui/input";
 import { useRouter } from "next/navigation";
 
-import { fa } from "@faker-js/faker";
+import { fa } from "@faker-js/faker"; // REVIEW: This import is unused and should be removed.
 import { useBaseMutations } from "~/app/hooks/baseMutations";
 
 interface BaseObjectProps {
@@ -30,10 +30,16 @@ export default function BaseObject({ data }: BaseObjectProps) {
   const router = useRouter();
   const { deleteBase, updateBase } = useBaseMutations();
 
+  // REVIEW: The naming convention for the state setter `IsEditing` is incorrect.
+  // It should be `setIsEditing` to follow the standard camelCase convention for functions.
   const [isEditing, IsEditing] = useState(false);
   const [name, setName] = useState(data.name);
 
   function save() {
+    // REVIEW: There is no user feedback here. What if the mutation fails?
+    // The UI will still exit editing mode, making the user think the save was successful.
+    // You should use the `isLoading`, `isError`, and `onSuccess`/`onError` properties from
+    // `useMutation` to provide feedback, e.g., disabling the input while loading or showing an error message.
     updateBase.mutate({ id: data.id, text: name });
     IsEditing(false);
   }
@@ -90,6 +96,9 @@ export default function BaseObject({ data }: BaseObjectProps) {
                 className="text-red-600"
                 onClick={(e) => {
                   e.stopPropagation();
+                  // REVIEW: Similar to the save function, there is no feedback here.
+                  // The user won't know if the deletion was successful or if it failed.
+                  // You should provide some form of notification (e.g., a toast) and handle loading/error states.
                   deleteBase.mutate({ id: data.id });
                 }}
               >

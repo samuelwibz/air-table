@@ -27,6 +27,7 @@ export const tableRouter = createTRPCRouter({
 
       if (!table) return null;
 
+      // REVIEW: Remove commented-out code.
       //   const view = table.rows.map((row) => {
       //     const rowCells = table.columns.map((col) => {
       //       return row.cell.find((c) => c.columnId === col.id)?.value ?? "";

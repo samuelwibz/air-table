@@ -15,6 +15,9 @@ export const postRouter = createTRPCRouter({
       };
     }),
 
+  // REVIEW: This entire file appears to be boilerplate or example code.
+  // If it's not being used, it should be removed to keep the codebase clean and to not confuse other potential developers working on this code
+
   // getLatest: protectedProcedure.query(async ({ ctx }) => {
   //   const post = await ctx.db.post.findFirst({
   //     orderBy: { createdAt: "desc" },
